@@ -115,3 +115,40 @@ Terraform did not eliminate the need to understand AWS networking, IAM permissio
 How Terraform Is Similar to Lambda
 Both allow developers to focus more on the desired result and less on managing infrastructure details. Terraform handles infrastructure creation and dependencies, while Lambda handles application execution and server management.
 The comparison stops because Terraform runs when infrastructure changes are requested, whereas Lambda runs application code in response to events. Terraform also maintains a state file, while Lambda functions should not rely on persistent local execution state.
+
+## Final Deployment and Testing Results
+
+### Infrastructure Deployment
+The Weather Advisor application was successfully deployed in AWS us-east-2 using Terraform. The deployment created 24 resources, including EC2 instances managed by Auto Scaling Groups, an Application Load Balancer, a DynamoDB table, IAM resources, and an AWS Systems Manager SecureString parameter.
+
+### Integration Testing
+All 9 integration tests passed. The tests verified successful weather retrieval, DynamoDB caching, weather lookup history, invalid and unknown ZIP code handling, the Advisor homepage, clothing recommendations, and successful Gemini AI integration.
+
+Result: 9/9 tests passed (100%).
+
+### Application Performance and SLO
+The cached Weather API endpoint was tested with 20 consecutive HTTP requests against a target response time of 120 milliseconds.
+
+- Successful requests: 20/20
+- Average response time: 72.83 ms
+- Median response time: 72.30 ms
+- Maximum response time: 90.24 ms
+- Responses within 120 ms: 20/20
+- Observed SLO compliance: 100%
+
+The cached Weather API met the 120 ms performance objective during this test. These measurements represent the cached Weather endpoint, not uncached weather requests or Gemini AI response times.
+
+### Gemini AI Integration
+The Advisor successfully retrieved its API key from AWS Systems Manager Parameter Store and generated clothing recommendations through Google's Gemini API. The integration test confirmed source=gemini rather than the fallback response.
+
+### Infrastructure Cleanup
+After testing, terraform destroy successfully removed all 24 Terraform-managed resources. Subsequent AWS CLI checks found no active EC2 instances or Application Load Balancers in us-east-2.
+
+### Testing Evidence
+The following files contain the recorded test results:
+
+- evidence/integration_results.txt
+- evidence/latency_results.txt
+- evidence/test_timestamp.txt
+
+Testing evidence was collected on December 4, 2026 (UTC).
