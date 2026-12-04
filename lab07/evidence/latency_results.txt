@@ -1,0 +1,28 @@
+Request 1: HTTP 200, 90.24 ms
+Request 2: HTTP 200, 76.38 ms
+Request 3: HTTP 200, 68.53 ms
+Request 4: HTTP 200, 71.42 ms
+Request 5: HTTP 200, 76.72 ms
+Request 6: HTTP 200, 70.35 ms
+Request 7: HTTP 200, 68.01 ms
+Request 8: HTTP 200, 71.08 ms
+Request 9: HTTP 200, 67.97 ms
+Request 10: HTTP 200, 73.82 ms
+Request 11: HTTP 200, 75.86 ms
+Request 12: HTTP 200, 73.24 ms
+Request 13: HTTP 200, 74.53 ms
+Request 14: HTTP 200, 74.91 ms
+Request 15: HTTP 200, 82.43 ms
+Request 16: HTTP 200, 65.10 ms
+Request 17: HTTP 200, 65.94 ms
+Request 18: HTTP 200, 73.18 ms
+Request 19: HTTP 200, 68.58 ms
+Request 20: HTTP 200, 68.36 ms
+
+=== Performance Results ===
+Successful requests: 20/20
+Average response time: 72.83 ms
+Median response time: 72.30 ms
+Maximum response time: 90.24 ms
+Responses within 120 ms: 20/20
+SLO compliance among successful requests: 100.0%

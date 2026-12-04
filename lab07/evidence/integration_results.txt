@@ -1,0 +1,11 @@
+PASS   weather tier returns a forecast   status 200
+PASS   repeat request is served from DynamoDB   cache=hit
+PASS   history contains saved lookups   status 200, count=1
+PASS   weather rejects invalid ZIP   status 400
+PASS   weather rejects unknown ZIP   status 404
+PASS   advisor returns clothing advice   status 200, 0.7s
+PASS   advice comes from Gemini   source=gemini
+PASS   advisor rejects invalid ZIP   status 400
+PASS   advisor homepage loads   status 200
+
+9 of 9 checks passed
